@@ -295,6 +295,15 @@
                     </footer>
                 </div>
 
+                <#if package.flags()?seq_contains(Flags.AI_ASSISTED) >
+                    <div class="notification is-link is-bold" style="margin-bottom: 10px;">
+                        <b>AI Generated Content Statement:</b><br>
+                        The author(s) of this application declare that Generative AI has been used like this:<br>
+                        <blockquote style="margin-top: 10px;">
+                            <i>${(package.notices().ai_statement)!"No AI statement provided."}</i>
+                        </blockquote>
+                    </div>
+                </#if>
             </div>
         </div>
     </div>
