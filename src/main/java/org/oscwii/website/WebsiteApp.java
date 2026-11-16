@@ -18,6 +18,7 @@ package org.oscwii.website;
 import jakarta.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.oscwii.api.OSCAPI;
 import org.oscwii.website.config.OSCWebConfig;
 import org.oscwii.website.services.Events;
 import org.oscwii.website.services.TickerList;
@@ -70,9 +71,9 @@ public class WebsiteApp
     @Scheduled(fixedDelay = 1, timeUnit = TimeUnit.HOURS)
     public void refreshCatalog()
     {
-        api.retrieveInformation();
-        api.loadPackages();
-        api.retrieveFeaturedApp();
+        api.fetchRepositoryInformation();
+        api.fetchPackages();
+        api.fetchFeaturedApp();
         logger.info("Fetched {} packages from the catalog", api.getPackages().size());
     }
 

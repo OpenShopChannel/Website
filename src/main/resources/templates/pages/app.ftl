@@ -2,7 +2,7 @@
 <#import "../includes/category_icon.ftl" as categoryIcon>
 <#assign AssetUtil=statics['org.oscwii.website.utils.AssetUtil']>
 <#assign FormatUtil=statics['org.oscwii.website.utils.FormatUtil']>
-<#assign Flags=statics['org.oscwii.website.model.Package$Flag']>
+<#assign Flags=statics['org.oscwii.api.Package$Flag']>
 <#assign packageIcon=AssetUtil.getIcon(package)>
 <#assign archive=AssetUtil.getArchive(package)>
 <#assign binary=AssetUtil.getBinary(package)>

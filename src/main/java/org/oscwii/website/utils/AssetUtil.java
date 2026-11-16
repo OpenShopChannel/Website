@@ -15,8 +15,8 @@
 
 package org.oscwii.website.utils;
 
-import org.oscwii.website.model.Package;
-import org.oscwii.website.model.Package.Asset;
+import org.oscwii.api.Package;
+import org.oscwii.api.Package.Asset;
 
 @SuppressWarnings("unused")
 public class AssetUtil

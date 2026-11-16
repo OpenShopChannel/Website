@@ -20,6 +20,8 @@ import com.google.gson.GsonBuilder;
 import io.sentry.okhttp.SentryOkHttpEventListener;
 import io.sentry.okhttp.SentryOkHttpInterceptor;
 import okhttp3.OkHttpClient;
+import org.oscwii.api.OSCAPI;
+import org.oscwii.api.impl.APIBackend;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.info.GitProperties;
 import org.springframework.context.annotation.Bean;
@@ -33,8 +35,7 @@ public class AppConfig
     @Bean
     public Gson gson()
     {
-        return new GsonBuilder()
-                .create();
+        return new GsonBuilder().create();
     }
 
     @Bean
@@ -44,6 +45,14 @@ public class AppConfig
                 .addInterceptor(new SentryOkHttpInterceptor())
                 .eventListener(new SentryOkHttpEventListener())
                 .build();
+    }
+
+    @Bean
+    public OSCAPI oscAPI(Gson gson, OkHttpClient httpClient, OSCWebConfig config)
+    {
+        String release = System.getProperty("oscweb.release");
+        return new APIBackend(gson, httpClient, config.repoManHost(),
+                "OSC Website Server (" + config.baseUrl() + ")/" + release);
     }
 
     @Autowired

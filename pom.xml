@@ -40,6 +40,13 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <repositories>
+        <repository>
+            <id>osc</id>
+            <url>https://repo.craftium.net/repository/maven-snapshots/</url>
+        </repository>
+    </repositories>
+
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -53,6 +60,13 @@
     </dependencyManagement>
 
     <dependencies>
+        <!-- OSC API -->
+        <dependency>
+            <groupId>org.oscwii</groupId>
+            <artifactId>openshop-api</artifactId>
+            <version>v4-SNAPSHOT</version>
+        </dependency>
+
         <!-- Spring Boot -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
